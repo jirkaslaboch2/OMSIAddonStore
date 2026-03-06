@@ -1,0 +1,116 @@
+:root {
+  --brand-ink: #101b2d;
+  --brand-accent: #f0b429;
+  --brand-accent-dark: #cf8a00;
+  --brand-surface: #f4f0e8;
+  --brand-card: #ffffff;
+  --brand-muted: #6c757d;
+}
+
+body {
+  font-family: 'Source Sans 3', sans-serif;
+  background:
+    radial-gradient(circle at top left, rgba(240, 180, 41, 0.25), transparent 32%),
+    linear-gradient(180deg, #f6f8fb 0%, #f1eee7 100%);
+  color: var(--brand-ink);
+  min-height: 100vh;
+}
+
+h1,
+h2,
+h3,
+.navbar-brand,
+.hero-kicker,
+.section-label {
+  font-family: 'Oswald', sans-serif;
+  letter-spacing: 0.02em;
+}
+
+.site-nav {
+  background: linear-gradient(135deg, rgba(16, 27, 45, 0.96), rgba(30, 57, 97, 0.96));
+  backdrop-filter: blur(10px);
+}
+
+.hero-section {
+  background:
+    linear-gradient(135deg, rgba(16, 27, 45, 0.97), rgba(16, 27, 45, 0.76)),
+    url('https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1800&q=80') center/cover;
+  color: #fff;
+}
+
+.hero-kicker,
+.section-label {
+  color: var(--brand-accent);
+  text-transform: uppercase;
+  font-size: 0.9rem;
+}
+
+.hero-panel,
+.stat-card,
+.product-card,
+.auth-shell .card,
+.dashboard-shell .card,
+.success-shell .card {
+  border-radius: 1.25rem;
+}
+
+.hero-panel {
+  background: rgba(255, 255, 255, 0.92);
+  color: var(--brand-ink);
+}
+
+.stat-card {
+  padding: 1rem 1.1rem;
+  background: linear-gradient(180deg, rgba(244, 240, 232, 0.9), #fff);
+  border: 1px solid rgba(16, 27, 45, 0.08);
+}
+
+.product-card {
+  transition: transform 180ms ease, box-shadow 180ms ease;
+}
+
+.product-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 1rem 2rem rgba(16, 27, 45, 0.12) !important;
+}
+
+.product-image {
+  height: 240px;
+  object-fit: cover;
+}
+
+.btn-primary {
+  --bs-btn-bg: var(--brand-ink);
+  --bs-btn-border-color: var(--brand-ink);
+  --bs-btn-hover-bg: #1b2f4f;
+  --bs-btn-hover-border-color: #1b2f4f;
+  --bs-btn-active-bg: #1b2f4f;
+  --bs-btn-active-border-color: #1b2f4f;
+}
+
+.btn-warning {
+  --bs-btn-bg: var(--brand-accent);
+  --bs-btn-border-color: var(--brand-accent);
+  --bs-btn-hover-bg: var(--brand-accent-dark);
+  --bs-btn-hover-border-color: var(--brand-accent-dark);
+}
+
+.table > :not(caption) > * > * {
+  background-color: transparent;
+}
+
+.list-group-item {
+  background-color: transparent;
+}
+
+@media (max-width: 767.98px) {
+  .hero-section {
+    background-position: center right;
+  }
+
+  .display-4,
+  .display-5,
+  .display-6 {
+    line-height: 1.1;
+  }
+}

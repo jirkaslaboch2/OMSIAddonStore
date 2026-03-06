@@ -1,0 +1,98 @@
+<%- include('../partials/header', { pageTitle, currentPath, currentUser, checkoutEnabled }) %>
+<%- include('../partials/flash', { flash }) %>
+<section class="py-5 dashboard-shell">
+  <div class="container">
+    <div class="row g-4 mb-4">
+      <div class="col-lg-8">
+        <span class="section-label">Customer dashboard</span>
+        <h1 class="display-6 mt-2 mb-2">Purchase history and downloads</h1>
+        <p class="text-secondary mb-0">Every paid order keeps its download links here, so customers can return later without contacting support.</p>
+      </div>
+      <div class="col-lg-4">
+        <div class="card border-0 shadow-sm h-100">
+          <div class="card-body p-4">
+            <div class="small text-uppercase text-secondary">Customer</div>
+            <div class="h4 mb-1"><%= currentUser.name %></div>
+            <div class="text-secondary"><%= currentUser.email %></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="row g-4">
+      <div class="col-xl-5">
+        <div class="card border-0 shadow-sm h-100">
+          <div class="card-body p-4">
+            <h2 class="h4 mb-3">Instant downloads</h2>
+            <% if (purchasedDownloads.length === 0) { %>
+              <p class="text-secondary mb-0">No paid downloads yet. Buy an addon from the storefront to see secure download links here.</p>
+            <% } else { %>
+              <div class="list-group list-group-flush">
+                <% purchasedDownloads.forEach((item) => { %>
+                  <div class="list-group-item px-0 py-3 d-flex justify-content-between align-items-start gap-3">
+                    <div>
+                      <div class="fw-semibold"><%= item.product_name %></div>
+                      <div class="small text-secondary">Order #<%= item.order_id %> • Paid <%= new Date(item.paid_at).toLocaleString() %></div>
+                    </div>
+                    <a class="btn btn-outline-primary btn-sm" href="<%= item.secure_link %>">Download</a>
+                  </div>
+                <% }) %>
+              </div>
+            <% } %>
+          </div>
+        </div>
+      </div>
+      <div class="col-xl-7">
+        <div class="card border-0 shadow-sm h-100">
+          <div class="card-body p-4">
+            <h2 class="h4 mb-3">Orders</h2>
+            <% if (orders.length === 0) { %>
+              <p class="text-secondary mb-0">You do not have any orders yet.</p>
+            <% } else { %>
+              <div class="table-responsive">
+                <table class="table align-middle">
+                  <thead>
+                    <tr>
+                      <th>Order</th>
+                      <th>Items</th>
+                      <th>Status</th>
+                      <th>Total</th>
+                      <th>Downloads</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <% orders.forEach((order) => { %>
+                      <tr>
+                        <td>
+                          <div class="fw-semibold">#<%= order.id %></div>
+                          <div class="small text-secondary"><%= new Date(order.created_at).toLocaleString() %></div>
+                        </td>
+                        <td>
+                          <% order.items.forEach((item) => { %>
+                            <div><%= item.product_name %></div>
+                          <% }) %>
+                        </td>
+                        <td><span class="badge text-bg-<%= order.status === 'paid' ? 'success' : order.status === 'pending' ? 'warning' : 'secondary' %>"><%= order.status %></span></td>
+                        <td><%= currency(order.total_cents) %></td>
+                        <td>
+                          <% if (order.downloads.length > 0) { %>
+                            <% order.downloads.forEach((item) => { %>
+                              <div><a href="<%= item.secure_link %>"><%= item.product_name %></a></div>
+                            <% }) %>
+                          <% } else { %>
+                            <span class="text-secondary small">Available after payment</span>
+                          <% } %>
+                        </td>
+                      </tr>
+                    <% }) %>
+                  </tbody>
+                </table>
+              </div>
+            <% } %>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<%- include('../partials/footer') %>

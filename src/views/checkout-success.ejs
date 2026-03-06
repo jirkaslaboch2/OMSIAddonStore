@@ -1,0 +1,45 @@
+<%- include('partials/header', { pageTitle, currentPath, currentUser, checkoutEnabled }) %>
+<%- include('partials/flash', { flash }) %>
+<section class="py-5 success-shell">
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-lg-8">
+        <div class="card border-0 shadow-lg">
+          <div class="card-body p-4 p-lg-5">
+            <span class="section-label">Stripe checkout</span>
+            <h1 class="display-6 mt-2 mb-3">Payment complete</h1>
+            <p class="lead text-secondary">Order #<%= order.id %> is now marked as <strong><%= order.status %></strong>. Your download links are available below and will remain in your dashboard.</p>
+            <div class="row g-3 mt-1 mb-4">
+              <% order.items.forEach((item) => { %>
+                <div class="col-md-6">
+                  <div class="border rounded-4 p-3 h-100 bg-light-subtle">
+                    <div class="fw-semibold mb-1"><%= item.product_name %></div>
+                    <div class="small text-secondary">Price: <%= currency(item.price_cents) %></div>
+                  </div>
+                </div>
+              <% }) %>
+            </div>
+            <h2 class="h4 mb-3">Downloads</h2>
+            <% if (downloadLinks.length === 0) { %>
+              <div class="alert alert-warning mb-0">Payment was recorded, but no download links are available yet. Refresh your dashboard in a moment.</div>
+            <% } else { %>
+              <div class="list-group">
+                <% downloadLinks.forEach((item) => { %>
+                  <div class="list-group-item d-flex justify-content-between align-items-center gap-3">
+                    <span class="fw-semibold"><%= item.product_name %></span>
+                    <a class="btn btn-primary" href="<%= item.secure_link %>">Download addon</a>
+                  </div>
+                <% }) %>
+              </div>
+            <% } %>
+            <div class="mt-4 d-flex gap-3">
+              <a class="btn btn-outline-primary" href="/dashboard">Open dashboard</a>
+              <a class="btn btn-link" href="/">Back to store</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<%- include('partials/footer') %>

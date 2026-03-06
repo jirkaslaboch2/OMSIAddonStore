@@ -1,0 +1,67 @@
+<%- include('../partials/header', { pageTitle, currentPath, currentUser, checkoutEnabled }) %>
+<%- include('../partials/flash', { flash }) %>
+<section class="py-5">
+  <div class="container">
+    <div class="d-flex justify-content-between align-items-end gap-3 mb-4">
+      <div>
+        <span class="section-label">Admin panel</span>
+        <h1 class="display-6 mt-2 mb-2">Orders</h1>
+        <p class="text-secondary mb-0">Inspect Stripe-backed orders and manually adjust statuses when needed.</p>
+      </div>
+      <div class="btn-group">
+        <a class="btn btn-outline-dark" href="/admin/products">Products</a>
+        <a class="btn btn-outline-dark" href="/admin/users">Users</a>
+        <a class="btn btn-dark" href="/admin/orders">Orders</a>
+      </div>
+    </div>
+
+    <div class="card border-0 shadow-sm">
+      <div class="table-responsive">
+        <table class="table align-middle mb-0">
+          <thead>
+            <tr>
+              <th>Order</th>
+              <th>Customer</th>
+              <th>Items</th>
+              <th>Total</th>
+              <th>Status</th>
+              <th>Update</th>
+            </tr>
+          </thead>
+          <tbody>
+            <% orders.forEach((order) => { %>
+              <tr>
+                <td>
+                  <div class="fw-semibold">#<%= order.id %></div>
+                  <div class="small text-secondary"><%= new Date(order.created_at).toLocaleString() %></div>
+                </td>
+                <td>
+                  <div><%= order.user_name %></div>
+                  <div class="small text-secondary"><%= order.user_email %></div>
+                </td>
+                <td>
+                  <% order.items.forEach((item) => { %>
+                    <div><%= item.product_name %></div>
+                  <% }) %>
+                </td>
+                <td><%= currency(order.total_cents) %></td>
+                <td><span class="badge text-bg-<%= order.status === 'paid' ? 'success' : order.status === 'pending' ? 'warning' : 'secondary' %>"><%= order.status %></span></td>
+                <td>
+                  <form method="post" action="/admin/orders/<%= order.id %>/status" class="d-flex gap-2">
+                    <select class="form-select form-select-sm" name="status">
+                      <% ['pending', 'paid', 'cancelled', 'refunded'].forEach((status) => { %>
+                        <option value="<%= status %>" <%= order.status === status ? 'selected' : '' %>><%= status %></option>
+                      <% }) %>
+                    </select>
+                    <button class="btn btn-sm btn-dark" type="submit">Save</button>
+                  </form>
+                </td>
+              </tr>
+            <% }) %>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+<%- include('../partials/footer') %>

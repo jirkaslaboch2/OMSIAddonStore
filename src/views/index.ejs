@@ -1,0 +1,84 @@
+<%- include('partials/header', { pageTitle, currentPath, currentUser, checkoutEnabled }) %>
+<section class="hero-section py-5">
+  <div class="container py-lg-4">
+    <div class="row align-items-center g-4">
+      <div class="col-lg-7">
+        <span class="text-uppercase hero-kicker">Digital OMSI marketplace</span>
+        <h1 class="display-4 fw-semibold mt-3 mb-3">Sell premium OMSI addons with instant Stripe checkout and secure downloads.</h1>
+        <p class="lead text-light-emphasis mb-4">Customers can register, pay through Stripe Checkout, access download links immediately after payment, and revisit every purchase from their dashboard.</p>
+        <div class="d-flex flex-wrap gap-3">
+          <a href="#products" class="btn btn-warning btn-lg px-4">Browse Addons</a>
+          <% if (!currentUser) { %>
+            <a href="/register" class="btn btn-outline-light btn-lg px-4">Create Account</a>
+          <% } else { %>
+            <a href="/dashboard" class="btn btn-outline-light btn-lg px-4">Open Dashboard</a>
+          <% } %>
+        </div>
+      </div>
+      <div class="col-lg-5">
+        <div class="hero-panel p-4 p-lg-5 shadow-lg">
+          <div class="d-flex justify-content-between align-items-center mb-4">
+            <span class="badge rounded-pill text-bg-warning px-3 py-2">Live store stack</span>
+            <span class="small text-secondary">Bootstrap + Stripe</span>
+          </div>
+          <div class="stat-card mb-3">
+            <div class="small text-uppercase text-secondary">Checkout</div>
+            <div class="h4 mb-0">Hosted Stripe payment page</div>
+          </div>
+          <div class="stat-card mb-3">
+            <div class="small text-uppercase text-secondary">Delivery</div>
+            <div class="h4 mb-0">Post-payment download links</div>
+          </div>
+          <div class="stat-card">
+            <div class="small text-uppercase text-secondary">Admin</div>
+            <div class="h4 mb-0">Manage users, products and orders</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<%- include('partials/flash', { flash }) %>
+
+<section class="py-5" id="products">
+  <div class="container">
+    <div class="d-flex flex-column flex-lg-row justify-content-between align-items-lg-end gap-3 mb-4">
+      <div>
+        <span class="section-label">Storefront</span>
+        <h2 class="display-6 mb-2">Featured addon catalog</h2>
+        <p class="text-secondary mb-0">Each purchase is stored in the user dashboard with reusable secure download access.</p>
+      </div>
+      <% if (!checkoutEnabled) { %>
+        <div class="alert alert-warning mb-0">Stripe keys are not configured yet. Add them in the environment file to enable checkout.</div>
+      <% } %>
+    </div>
+
+    <div class="row g-4">
+      <% products.forEach((product) => { %>
+        <div class="col-md-6 col-xl-4">
+          <article class="card product-card h-100 border-0 shadow-sm overflow-hidden">
+            <% if (product.image_url) { %>
+              <img src="<%= product.image_url %>" class="card-img-top product-image" alt="<%= product.name %>">
+            <% } %>
+            <div class="card-body d-flex flex-column p-4">
+              <div class="d-flex justify-content-between align-items-start gap-3 mb-3">
+                <h3 class="h4 mb-0"><%= product.name %></h3>
+                <span class="badge text-bg-dark fs-6"><%= currency(product.price_cents) %></span>
+              </div>
+              <p class="text-secondary flex-grow-1"><%= product.description %></p>
+              <% if (currentUser) { %>
+                <form method="post" action="/checkout/<%= product.id %>">
+                  <button class="btn btn-primary w-100" type="submit" <%= !checkoutEnabled ? 'disabled' : '' %>>Buy with Stripe</button>
+                </form>
+              <% } else { %>
+                <a href="/login" class="btn btn-primary w-100">Log in to purchase</a>
+              <% } %>
+            </div>
+          </article>
+        </div>
+      <% }) %>
+    </div>
+  </div>
+</section>
+<%- include('partials/footer') %>

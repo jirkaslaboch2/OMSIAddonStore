@@ -1,0 +1,49 @@
+<%- include('../partials/header', { pageTitle, currentPath, currentUser, checkoutEnabled }) %>
+<%- include('../partials/flash', { flash }) %>
+<section class="py-5">
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-xl-8">
+        <div class="card border-0 shadow-lg">
+          <div class="card-body p-4 p-lg-5">
+            <span class="section-label">Admin panel</span>
+            <h1 class="display-6 mt-2 mb-4"><%= product ? 'Edit product' : 'Create product' %></h1>
+            <form method="post" action="<%= formAction %>" class="row g-3">
+              <div class="col-12">
+                <label class="form-label" for="name">Product name</label>
+                <input class="form-control" id="name" name="name" type="text" value="<%= product ? product.name : '' %>" required>
+              </div>
+              <div class="col-12">
+                <label class="form-label" for="description">Description</label>
+                <textarea class="form-control" id="description" name="description" rows="5" required><%= product ? product.description : '' %></textarea>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label" for="price_cents">Price in cents</label>
+                <input class="form-control" id="price_cents" name="price_cents" type="number" min="1" value="<%= product ? product.price_cents : '' %>" required>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label" for="image_url">Image URL</label>
+                <input class="form-control" id="image_url" name="image_url" type="url" value="<%= product && product.image_url ? product.image_url : '' %>">
+              </div>
+              <div class="col-12">
+                <label class="form-label" for="download_url">Download URL</label>
+                <input class="form-control" id="download_url" name="download_url" type="url" value="<%= product ? product.download_url : '' %>" required>
+              </div>
+              <div class="col-12">
+                <div class="form-check form-switch">
+                  <input class="form-check-input" id="is_active" name="is_active" type="checkbox" value="1" <%= !product || product.is_active ? 'checked' : '' %>>
+                  <label class="form-check-label" for="is_active">Visible in storefront</label>
+                </div>
+              </div>
+              <div class="col-12 d-flex gap-2">
+                <button class="btn btn-primary" type="submit"><%= submitLabel %></button>
+                <a class="btn btn-outline-dark" href="/admin/products">Back</a>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<%- include('../partials/footer') %>
